@@ -27,7 +27,7 @@ Again, use keytool to import the public keys
 
 b) Setup an LDAP directory containing all public keys
 
-//TODO
+ITSG Trust Center publishes all public keys of communication partners on it's website. These keys can be imported into an LDAP directory structure. The secon-tool can use this LDAP directory to lookup the public keys of recipients.
 
 ## Send a signed and encrypted message
 
