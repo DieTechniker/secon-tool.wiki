@@ -71,3 +71,28 @@ Creating a message is done by copying the input data to the resulting output str
     }
 
 The secon-tool uses streaming for I/O to avoid keeping large messages in memory. This allows for efficient processing of large messages.
+
+Complete Example
+
+		KeyStore myOwnKeys = SECON.keyStore(() -> new FileInputStream("my_keystore.p12"), "secret"::toCharArray);
+
+		// sender's identity using key alias "foo" from the key store
+		Identity me = SECON.identity(myOwnKeys, "foo", "secret"::toCharArray);
+
+		//a) Directory using keystore with public keys
+		Directory publicKeyDirectory =
+			directory(SECON.keyStore(() -> new FileInputStream("partners_keystore.p12"), "secret"::toCharArray));
+
+		//b) Directory using LDAP
+		//Directory dir = directory(URI.create("ldap://10.183.78.37"));
+
+		// subscriber for sender side
+		Subscriber sender = subscriber(me, publicKeyDirectory);
+
+		// write a message to recipient with key alias "bar"
+		ByteArrayInputStream input = new ByteArrayInputStream("Hello bar, how are you?".getBytes());
+		try(FileOutputStream output = new FileOutputStream("out.cms")) {
+			SECON.copy(() -> input, sender.signAndEncryptTo(() -> output, "bar"));
+		}
+
+
