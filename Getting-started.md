@@ -10,7 +10,7 @@ In order to exchange messages using the SECON library you need to setup a few th
 To be able to sign and decrypt messages you need to create a keystore containing all of your personal key pairs (private key and certificate).
 This can be done using tools like keytool (included in the JDK) or "KeyStore Explorer".
 
-`keytool -keystore my_keystore.p12 -storetype PKCS12 -storepass secret -genkey -alias foo -dname CN="Foo Ltd." -keyalg rsa -keysize 4096 -sigalg rsassa-pss -v`
+    keytool -keystore my_keystore.p12 -storetype PKCS12 -storepass secret -genkey -alias foo -dname CN="Foo Ltd." -keyalg rsa -keysize 4096 -sigalg rsassa-pss -v
 
 NOTE: All keypair entries in the keystore should share the same password since in order to work properly.
 
@@ -23,7 +23,7 @@ a) Setup another keystore containing the public keys for communication partners
 
 Again, use keytool to import the public keys
 
-`keytool -keystore partners_keystore.p12 -storetype PKCS12 -storepass secret -genkey -alias bar -dname CN="Bar Ltd." -keyalg rsa -keysize 4096 -sigalg rsassa-pss -v`
+    keytool -keystore partners_keystore.p12 -storetype PKCS12 -storepass secret -genkey -alias bar -dname CN="Bar Ltd." -keyalg rsa -keysize 4096 -sigalg rsassa-pss -v
 
 b) Setup an LDAP directory containing all public keys
 
