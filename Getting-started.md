@@ -84,7 +84,7 @@ Complete Example
 			directory(SECON.keyStore(() -> new FileInputStream("partners_keystore.p12"), "secret"::toCharArray));
 
 		//b) Directory using LDAP
-		//Directory dir = directory(URI.create("ldap://10.183.78.37"));
+		//Directory dir = directory(URI.create("ldap://127.0.0.1"));
 
 		// subscriber for sender side
 		Subscriber sender = subscriber(me, publicKeyDirectory);
