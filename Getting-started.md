@@ -95,4 +95,17 @@ Complete Example
 			SECON.copy(() -> input, sender.signAndEncryptTo(() -> output, "bar"));
 		}
 
+## Decrypt and verify a message received from a communication partner
 
+In order to decrypt a message sent to you from a communication partner you can use the same objects (KeyStore, Identity, Subscriber) created above in the section for sending a message. For decryption the secon-tool will pick the private key from the keystore that matches the public key the sender used to encrypt the message. If such a key can't be found a `CertificateNotFoundException` will be raised.
+
+Decrypting a message contained in a file "out.cms":
+
+		// decrypt using subscriber object
+		Subscriber receiver = subscriber(me, publicKeyDirectory);
+		// decrypt (and verify) message contained in "out.cms" to a text file "plaintext.txt"
+		try(FileOutputStream plaintext = new FileOutputStream("plaintext.txt")) {
+			SECON.copy(receiver.decryptAndVerifyFrom(() -> new FileInputStream("out.cms")), () -> plaintext);
+		}
+
+**NOTE:** make sure all output streams are properly closed (use a try-with-resources block) to avoid incomplete processing of messages.
