@@ -1,7 +1,7 @@
 
 ## Getting started
 
-[API-Tutorial](Getting started)
+[[API-Tutorial|Getting started]]
 
 ## ITSG Public key directory
 
